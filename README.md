@@ -1,9 +1,11 @@
 # Threejs-water-shader
 
+![Animated ocean surface with procedural waves](static/og.jpg)
+
 Real-time procedural ocean simulation built with Three.js and custom GLSL shaders.
 
 ## Live Demo
-👉 https://tu-demo.vercel.app/
+👉 https://threejs-water-shader.vercel.app/
 
 ## What is this?
 

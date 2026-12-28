@@ -3,12 +3,14 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import GUI from "lil-gui";
 import waterVertexShader from "./shaders/water/vertex.glsl";
 import waterFragmentShader from "./shaders/water/fragment.glsl";
+import { createClock, startLoop, closeGuiOnSmallScreens, disposeOnExit } from "./demo.js";
 
 /**
  * Base
  */
 // Debug
 const gui = new GUI({ width: 340 });
+closeGuiOnSmallScreens(gui);
 
 const debugObject = {};
 
@@ -132,7 +134,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 /**
  * Animate
  */
-const clock = new THREE.Clock();
+const clock = createClock();
 
 const tick = () => {
  const elapsedTime = clock.getElapsedTime();
@@ -144,9 +146,7 @@ const tick = () => {
 
  // Render
  renderer.render(scene, camera);
-
- // Call tick again on the next frame
- window.requestAnimationFrame(tick);
 };
 
-tick();
+startLoop(tick);
+disposeOnExit(renderer, scene);

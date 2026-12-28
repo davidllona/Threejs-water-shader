@@ -17,3 +17,43 @@ body
     left: 0;
     outline: none;
 }
+
+.credit
+{
+    position: fixed;
+    left: max(12px, env(safe-area-inset-left));
+    bottom: max(12px, env(safe-area-inset-bottom));
+    z-index: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 14px;
+    max-width: calc(100% - 24px);
+    box-sizing: border-box;
+    padding: 5px 10px;
+    border-radius: 6px;
+    background: rgba(11, 13, 20, 0.55);
+    font-family: system-ui, sans-serif;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #f4f5f7;
+}
+
+.credit a
+{
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(244, 245, 247, 0.45);
+    text-underline-offset: 3px;
+}
+
+.credit a:hover
+{
+    text-decoration-color: currentColor;
+}
+
+.credit a:focus-visible
+{
+    outline: 2px solid #f4f5f7;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
